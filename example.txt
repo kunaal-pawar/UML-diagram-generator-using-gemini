@@ -1,0 +1,1 @@
+The University System manages students and courses. A student has a name, email, and student ID. Students can enroll in courses and view grades. A course has a title, code, and credit hours. Professors teach courses. Each professor has a name and department. The registrar manage enrollment. Enrollment depends on available seats.

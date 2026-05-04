@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UML Diagram Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔷 UML Diagram Generator</h1>
+            <p>Rule-Based UML Diagram Generator from Software Requirements</p>
+        </header>
+        
+        <main>
+            <div class="input-section">
+                <h2>Enter Software Requirements</h2>
+                
+                <div class="input-methods">
+                                        <div class="input-method">
+                        <label for="requirementText">Type your requirements:</label>
+                        <textarea id="requirementText" placeholder="Enter your software requirements here...
+
+Example:
+The System manages users and products. A user has a name, email, and password.
+Users can login, logout, and view products. Products have title, price, and description.
+Admin can add, edit, and delete products. The shopping cart contains items."></textarea>
+                    </div>
+                    
+                    <div class="input-method">
+                        <label>Or upload a file:</label>
+                        <div class="file-upload">
+                            <input type="file" id="fileInput" accept=".txt">
+                            <span id="fileName">No file chosen</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button id="generateBtn" class="btn btn-primary">
+                        <span class="icon">⚡</span> Generate UML Diagrams
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <span class="icon">🗑️</span> Clear
+                    </button>
+                    <button id="exampleBtn" class="btn btn-info">
+                        <span class="icon">📝</span> Load Example
+                    </button>
+                </div>
+                
+                <div id="errorMessage" class="error-message hidden"></div>
+                <div id="loadingSpinner" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Generating diagrams...</p>
+                </div>
+            </div>
+            
+            <div class="output-section hidden" id="outputSection">
+                <div class="extracted-info">
+                    <h3>📊 Extracted Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Classes:</span>
+                            <span id="classCount" class="count">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Relationships:</span>
+                            <span id="relationshipCount" class="count">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Attributes:</span>
+                            <span id="attributeCount" class="count">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Methods:</span>
+                            <span id="methodCount" class="count">0</span>
+                        </div>
+                    </div>
+                    <div class="class-list" id="classList"></div>
+                </div>
+                
+                <div class="diagrams-container">
+                    <div class="diagram-tabs">
+                        <button class="tab-btn active" data-diagram="class_diagram">Class</button>
+                        <button class="tab-btn" data-diagram="usecase_diagram">Use Case</button>
+                        <button class="tab-btn" data-diagram="sequence_diagram">Sequence</button>
+                        <button class="tab-btn" data-diagram="activity_diagram">Activity</button>
+                        <button class="tab-btn" data-diagram="state_diagram">State</button>
+                        <button class="tab-btn" data-diagram="component_diagram">Component</button>
+                        <button class="tab-btn" data-diagram="deployment_diagram">Deployment</button>
+                        <button class="tab-btn" data-diagram="object_diagram">Object</button>
+                        <button class="tab-btn" data-diagram="package_diagram">Package</button>
+                        <button class="tab-btn" data-diagram="communication_diagram">Communication</button>
+                    </div>
+                    
+                    <div class="diagram-viewer">
+                        <div class="diagram-controls">
+                            <button id="downloadBtn" class="btn btn-small">⬇️ Download SVG</button>
+                            <button id="downloadAllBtn" class="btn btn-small">📦 Download All</button>
+                        </div>
+                        <div class="diagram-content" id="diagramContent">
+                            <p class="placeholder">Select a diagram type above to view</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>LLM-Powered UML Generator | Uses Google Gemini API for highly accurate extraction</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
